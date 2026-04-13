@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Japanese Phrasebook - Kansai Dialect</title>
+  <title>Kansai Dialect Phrasebook</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1e1e2f">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -358,6 +358,14 @@
     const themeToggle = document.getElementById("themeToggle");
     const appTitle = document.getElementById("appTitle");
 
+    // アプリタイトルの多言語対応
+    const appTitles = {
+      en: "📘 Kansai Dialect Phrasebook",
+      it: "📘 Frasario dialetto Kansai",
+      ru: "📘 Разговорник диалекта Кансай",
+      zh: "📘 关西方言手册"
+    };
+
     const categoryNames = {
       basic: { en: "Basic Phrases", it: "Frasi di base", ru: "Основные фразы", zh: "基本短语" },
       shopping: { en: "Shopping & Payment", it: "Acquisti e pagamenti", ru: "Покупки и оплата", zh: "购物与支付" },
@@ -376,8 +384,6 @@
       travel: { en: "Transport, hotel, restaurant (Kansai)", it: "Trasporti, hotel, ristoranti (Kansai)", ru: "Транспорт, отель, ресторан (Кансай)", zh: "交通、酒店、餐厅（关西腔）" },
       feelings: { en: "Express emotions and states (Kansai)", it: "Esprimere emozioni e stati (Kansai)", ru: "Выражение эмоций и состояний (Кансай)", zh: "表达情感和状态（关西腔）" }
     };
-
-    appTitle.innerText = "📘 Kansai Dialect Phrasebook";
 
     function getTranslation(phrase) {
       return phrase.translations[currentLang] || phrase.translations.en;
@@ -487,6 +493,9 @@
 
     function setLanguage(lang) {
       currentLang = lang;
+      // タイトルを更新
+      appTitle.innerText = appTitles[lang];
+      // 言語ボタンのアクティブ表示
       document.querySelectorAll('.lang-btn').forEach(btn => {
         if (btn.dataset.lang === lang) btn.classList.add('active-lang');
         else btn.classList.remove('active-lang');
