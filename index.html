@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Japanese Phrasebook - Kansai Dialect</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e1e2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-192.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --surface: #1e1e2a;
+      --card: #2a2a36;
+      --text: #f0f0f0;
+      --text-secondary: #b0b0c0;
+      --border: #3a3a48;
+      --accent: #7c4dff;
+      --accent-hover: #966eff;
+      --button-bg: #2d2d3a;
+      --footer-bg: #1a1a24;
+    }
+
+    body.light {
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --text: #1e1e2a;
+      --text-secondary: #4a4a5a;
+      --border: #dddde6;
+      --accent: #5e3bdd;
+      --accent-hover: #7c4dff;
+      --button-bg: #efeff4;
+      --footer-bg: #eef0f5;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), #b47cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .controls {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    button, .lang-btn {
+      background: var(--button-bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover, .lang-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .active-lang {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+    .part-card {
+      background: var(--card);
+      border-radius: 2rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .part-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      border-color: var(--accent);
+    }
+    .part-icon {
+      font-size: 3.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .part-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .part-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 550px) {
+      .part-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .back-bar {
+      margin-bottom: 1.5rem;
+    }
+    .back-btn {
+      background: var(--button-bg);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .word-card {
+      background: var(--card);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      border: 1px solid var(--border);
+      transition: 0.1s;
+    }
+    .phrase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .japanese-area {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .reading {
+      font-size: 0.9rem;
+      color: var(--accent);
+      background: rgba(124,77,255,0.15);
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2rem;
+    }
+    .translation {
+      margin: 0.8rem 0;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.7rem;
+    }
+    .audio-buttons {
+      display: flex;
+      gap: 0.8rem;
+      margin: 0.8rem 0 0.5rem;
+    }
+    .audio-btn {
+      background: var(--button-bg);
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .illustration-placeholder {
+      margin-top: 0.8rem;
+      background: var(--surface);
+      border-radius: 1rem;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .footer {
+      margin-top: 4rem;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--footer-bg);
+      border-radius: 2rem 2rem 0 0;
+      font-size: 0.85rem;
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hidden {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .words-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="container" id="app">
+    <header class="app-header">
+      <div class="logo"><h1 id="appTitle">📘 Kansai Dialect Phrasebook</h1></div>
+      <div class="controls">
+        <div id="langGroup">
+          <button data-lang="en" class="lang-btn active-lang">English</button>
+          <button data-lang="it" class="lang-btn">Italiano</button>
+          <button data-lang="ru" class="lang-btn">Русский</button>
+          <button data-lang="zh" class="lang-btn">中文</button>
+        </div>
+        <button id="themeToggle">🌙 Dark Mode</button>
+      </div>
+    </header>
+
+    <main id="mainView">
+      <div class="part-grid" id="partsGrid"></div>
+    </main>
+
+    <main id="detailView" class="hidden">
+      <div class="back-bar">
+        <button class="back-btn" id="backToMain">← Back</button>
+      </div>
+      <h2 id="detailTitle"></h2>
+      <div id="phrasesContainer" class="words-grid"></div>
+    </main>
+
+    <footer class="footer">
+      Contact us<br>
+      <a href="mailto:mementomorikatsu@gmail.com">mementomorikatsu@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    // --------------------------------------------------------------
+    // 関西弁フレーズデータ (50個, 4カテゴリ)
+    // --------------------------------------------------------------
+    const PHRASE_DATA = {
+      basic: [
+        { japanese: "おおきに", reading: "おおきに", translations: { en: "Thank you", it: "Grazie", ru: "Спасибо", zh: "谢谢" } },
+        { japanese: "すんまへん", reading: "すんまへん", translations: { en: "Excuse me / Sorry", it: "Scusa / Mi dispiace", ru: "Извините", zh: "不好意思 / 对不起" } },
+        { japanese: "ごめんやで", reading: "ごめんやで", translations: { en: "I'm sorry", it: "Mi dispiace", ru: "Простите", zh: "对不起" } },
+        { japanese: "おはようさん", reading: "おはようさん", translations: { en: "Good morning", it: "Buongiorno", ru: "Доброе утро", zh: "早上好" } },
+        { japanese: "まいど", reading: "まいど", translations: { en: "Hello", it: "Buongiorno / Ciao", ru: "Здравствуйте", zh: "你好" } },
+        { japanese: "こんばんは", reading: "こんばんは", translations: { en: "Good evening", it: "Buonasera", ru: "Добрый вечер", zh: "晚上好" } },
+        { japanese: "おやすみ", reading: "おやすみ", translations: { en: "Good night", it: "Buonanotte", ru: "Спокойной ночи", zh: "晚安" } },
+        { japanese: "せや / ちゃう", reading: "せや / ちゃう", translations: { en: "Yes / No", it: "Sì / No", ru: "Да / Нет", zh: "是 / 不是" } },
+        { japanese: "わからへん", reading: "わからへん", translations: { en: "I don't understand", it: "Non capisco", ru: "Я не понимаю", zh: "我不明白" } },
+        { japanese: "もういちど言うてや", reading: "もういちどいうてや", translations: { en: "Please say it again", it: "Per favore, ripeti", ru: "Повторите, пожалуйста", zh: "请再说一遍" } },
+        { japanese: "ゆっくり話してや", reading: "ゆっくりはなしてや", translations: { en: "Please speak slowly", it: "Parli lentamente, per favore", ru: "Говорите медленно, пожалуйста", zh: "请说慢一点" } },
+        { japanese: "なんどきや？", reading: "なんどきや？", translations: { en: "What time is it?", it: "Che ore sono?", ru: "Который час?", zh: "几点了？" } }
+      ],
+      shopping: [
+        { japanese: "いくらや？", reading: "いくらや？", translations: { en: "How much is it?", it: "Quanto costa?", ru: "Сколько это стоит?", zh: "多少钱？" } },
+        { japanese: "もうちょっと安いもんある？", reading: "もうちょっとやすいもんある？", translations: { en: "Do you have something cheaper?", it: "Avete qualcosa di più economico?", ru: "У вас есть что-то подешевле?", zh: "有更便宜的吗？" } },
+        { japanese: "これくれ", reading: "これくれ", translations: { en: "I'll take this", it: "Prendo questo", ru: "Я возьму это", zh: "我要这个" } },
+        { japanese: "試着してもええ？", reading: "しちゃくしてもええ？", translations: { en: "Can I try this on?", it: "Posso provarlo?", ru: "Можно примерить?", zh: "可以试穿吗？" } },
+        { japanese: "クレジットカード使える？", reading: "くれじっとかーどつかえる？", translations: { en: "Can I use a credit card?", it: "Posso usare la carta di credito?", ru: "Можно использовать кредитную карту?", zh: "可以用信用卡吗？" } },
+        { japanese: "現金だけ？", reading: "げんきんだけ？", translations: { en: "Cash only?", it: "Solo contanti?", ru: "Только наличные?", zh: "只收现金吗？" } },
+        { japanese: "レシートください", reading: "れしーとください", translations: { en: "Receipt, please", it: "Lo scontrino, per favore", ru: "Чек, пожалуйста", zh: "请给我收据" } },
+        { japanese: "袋、有料？", reading: "ふくろ、ゆうりょう？", translations: { en: "Do bags cost extra?", it: "I sacchetti sono a pagamento?", ru: "Пакеты платные?", zh: "袋子收费吗？" } },
+        { japanese: "交換できる？", reading: "こうかんできる？", translations: { en: "Can I exchange this?", it: "Posso cambiarlo?", ru: "Могу я обменять это?", zh: "可以换吗？" } },
+        { japanese: "返品できる？", reading: "へんぴんできる？", translations: { en: "Can I return this?", it: "Posso restituirlo?", ru: "Могу я вернуть это?", zh: "可以退货吗？" } },
+        { japanese: "サイズある？", reading: "さいずある？", translations: { en: "Do you have my size?", it: "Avete la mia taglia?", ru: "У вас есть мой размер?", zh: "有我的尺码吗？" } },
+        { japanese: "税込み？", reading: "ぜいこみ？", translations: { en: "Is tax included?", it: "Tasse incluse?", ru: "Налог включён?", zh: "含税吗？" } }
+      ],
+      travel: [
+        { japanese: "写真撮ってもええ？", reading: "しゃしんとってもええ？", translations: { en: "May I take a picture?", it: "Posso fare una foto?", ru: "Можно сфотографировать?", zh: "可以拍照吗？" } },
+        { japanese: "予約せなあかん", reading: "よやくせなあかん", translations: { en: "I have to make a reservation", it: "Devo prenotare", ru: "Я должен забронировать", zh: "我必须预约" } },
+        { japanese: "変更できる？", reading: "へんこうできる？", translations: { en: "Can I change it?", it: "Posso cambiarlo?", ru: "Могу я изменить это?", zh: "可以更改吗？" } },
+        { japanese: "もう一泊延長してや", reading: "もういっぱくえんちょうしてや", translations: { en: "Please extend for one more night", it: "Per favore, estendi di una notte", ru: "Продлите, пожалуйста, еще на одну ночь", zh: "请再延长一晚" } },
+        { japanese: "チェックアウトなんどき？", reading: "ちぇっくあうと なんどき？", translations: { en: "What time is checkout?", it: "A che ora è il check-out?", ru: "Во сколько выезд?", zh: "几点退房？" } },
+        { japanese: "おすすめはなん？", reading: "おすすめはなん？", translations: { en: "What do you recommend?", it: "Cosa consiglia?", ru: "Что вы рекомендуете?", zh: "有什么推荐？" } },
+        { japanese: "窓側の席お願い", reading: "まどがわのせきおねがい", translations: { en: "A window seat, please", it: "Un posto vicino al finestrino, per favore", ru: "Место у окна, пожалуйста", zh: "请给我靠窗的座位" } },
+        { japanese: "ベジタリアンメニューある？", reading: "べじたりあんめにゅーある？", translations: { en: "Do you have a vegetarian menu?", it: "Avete un menu vegetariano?", ru: "У вас есть вегетарианское меню?", zh: "有素食菜单吗？" } },
+        { japanese: "～アレルギーやねん", reading: "～あれるぎーやねん", translations: { en: "I'm allergic to ~", it: "Sono allergico a ~", ru: "У меня аллергия на ~", zh: "我对～过敏" } },
+        { japanese: "この電車、～行く？", reading: "このでんしゃ、～いく？", translations: { en: "Does this train go to ~?", it: "Questo treno va a ~?", ru: "Этот поезд идет в ~?", zh: "这趟电车去～吗？" } },
+        { japanese: "一日乗車券ある？", reading: "いちにちじょうしゃけんある？", translations: { en: "Do you have a one-day pass?", it: "Avete un biglietto giornaliero?", ru: "У вас есть дневной проездной?", zh: "有一日券吗？" } },
+        { japanese: "朝食付き？", reading: "ちょうしょくつき？", translations: { en: "Is breakfast included?", it: "La colazione è inclusa?", ru: "Завтрак включен?", zh: "含早餐吗？" } },
+        { japanese: "Wi-Fiのパスワード教えて", reading: "わいふぁいのぱすわーどおしえて", translations: { en: "Please tell me the Wi-Fi password", it: "Per favore, dammi la password del Wi-Fi", ru: "Скажите пароль от Wi-Fi", zh: "请告诉我Wi-Fi密码" } }
+      ],
+      feelings: [
+        { japanese: "嬉しいわ", reading: "うれしいわ", translations: { en: "I'm happy", it: "Sono felice", ru: "Я счастлив", zh: "我很高兴" } },
+        { japanese: "悲しいわ", reading: "かなしいわ", translations: { en: "I'm sad", it: "Sono triste", ru: "Мне грустно", zh: "我很伤心" } },
+        { japanese: "楽しいわ", reading: "たのしいわ", translations: { en: "It's fun", it: "È divertente", ru: "Это весело", zh: "很有趣" } },
+        { japanese: "怖いわ", reading: "こわいわ", translations: { en: "I'm scared", it: "Ho paura", ru: "Мне страшно", zh: "我很害怕" } },
+        { japanese: "しんどいわ", reading: "しんどいわ", translations: { en: "I'm tired", it: "Sono stanco", ru: "Я устал", zh: "我累了" } },
+        { japanese: "おなかすいた", reading: "おなかすいた", translations: { en: "I'm hungry", it: "Ho fame", ru: "Я голоден", zh: "我饿了" } },
+        { japanese: "のどかわいた", reading: "のどかわいた", translations: { en: "I'm thirsty", it: "Ho sete", ru: "Я хочу пить", zh: "我渴了" } },
+        { japanese: "すごいやん", reading: "すごいやん", translations: { en: "Amazing", it: "Fantastico", ru: "Потрясающе", zh: "太棒了" } },
+        { japanese: "たいへんや", reading: "たいへんや", translations: { en: "Tough / Oh no", it: "Che guaio", ru: "Ой-ой", zh: "糟糕" } },
+        { japanese: "ちょうどええわ", reading: "ちょうどええわ", translations: { en: "It's just right", it: "È perfetto", ru: "Как раз", zh: "刚好" } },
+        { japanese: "むずかしいわ", reading: "むずかしいわ", translations: { en: "It's difficult", it: "È difficile", ru: "Это сложно", zh: "很难" } },
+        { japanese: "おもろいわ", reading: "おもろいわ", translations: { en: "It's interesting", it: "È interessante", ru: "Это интересно", zh: "很有趣" } }
+      ]
+    };
+
+    let currentLang = "en";
+    let currentView = "main";
+    let currentCategory = null;
+
+    const mainViewDiv = document.getElementById("mainView");
+    const detailViewDiv = document.getElementById("detailView");
+    const partsGrid = document.getElementById("partsGrid");
+    const detailTitle = document.getElementById("detailTitle");
+    const phrasesContainer = document.getElementById("phrasesContainer");
+    const backBtn = document.getElementById("backToMain");
+    const themeToggle = document.getElementById("themeToggle");
+    const appTitle = document.getElementById("appTitle");
+
+    const categoryNames = {
+      basic: { en: "Basic Phrases", it: "Frasi di base", ru: "Основные фразы", zh: "基本短语" },
+      shopping: { en: "Shopping & Payment", it: "Acquisti e pagamenti", ru: "Покупки и оплата", zh: "购物与支付" },
+      travel: { en: "Travel & Requests", it: "Viaggi e richieste", ru: "Путешествия и просьбы", zh: "旅行与请求" },
+      feelings: { en: "Feelings & States", it: "Sentimenti e stati", ru: "Чувства и состояния", zh: "情感与状态" }
+    };
+    const categoryIcons = {
+      basic: "🗣️",
+      shopping: "🛍️",
+      travel: "✈️",
+      feelings: "😊"
+    };
+    const categoryDesc = {
+      basic: { en: "Essential daily phrases (Kansai dialect)", it: "Frasi essenziali quotidiane (dialetto Kansai)", ru: "Основные повседневные фразы (диалект Кансай)", zh: "日常基本用语（关西方言）" },
+      shopping: { en: "Shopping, prices, payments (Kansai)", it: "Acquisti, prezzi, pagamenti (Kansai)", ru: "Покупки, цены, оплата (Кансай)", zh: "购物、价格、支付（关西腔）" },
+      travel: { en: "Transport, hotel, restaurant (Kansai)", it: "Trasporti, hotel, ristoranti (Kansai)", ru: "Транспорт, отель, ресторан (Кансай)", zh: "交通、酒店、餐厅（关西腔）" },
+      feelings: { en: "Express emotions and states (Kansai)", it: "Esprimere emozioni e stati (Kansai)", ru: "Выражение эмоций и состояний (Кансай)", zh: "表达情感和状态（关西腔）" }
+    };
+
+    appTitle.innerText = "📘 Kansai Dialect Phrasebook";
+
+    function getTranslation(phrase) {
+      return phrase.translations[currentLang] || phrase.translations.en;
+    }
+
+    let currentUtterance = null;
+    function speakSequence(texts, langCodes) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      if (!texts.length) return;
+      let index = 0;
+      function speakNext() {
+        if (index >= texts.length) return;
+        const utterance = new SpeechSynthesisUtterance(texts[index]);
+        utterance.lang = langCodes[index];
+        utterance.rate = 0.9;
+        utterance.onend = () => { index++; speakNext(); };
+        utterance.onerror = () => { index++; speakNext(); };
+        currentUtterance = utterance;
+        window.speechSynthesis.speak(utterance);
+      }
+      speakNext();
+    }
+
+    function playPhraseAudio(phrase) {
+      speakSequence([phrase.reading], ['ja-JP']);
+    }
+
+    function playTranslationAudio(phrase) {
+      const trans = getTranslation(phrase);
+      let langCode = 'en-US';
+      if (currentLang === 'it') langCode = 'it-IT';
+      else if (currentLang === 'ru') langCode = 'ru-RU';
+      else if (currentLang === 'zh') langCode = 'zh-CN';
+      else langCode = 'en-US';
+      speakSequence([trans], [langCode]);
+    }
+
+    function renderMain() {
+      const categories = ['basic', 'shopping', 'travel', 'feelings'];
+      partsGrid.innerHTML = categories.map(cat => `
+        <div class="part-card" data-category="${cat}">
+          <div class="part-icon">${categoryIcons[cat]}</div>
+          <div class="part-title">${categoryNames[cat][currentLang]}</div>
+          <div class="part-desc">${categoryDesc[cat][currentLang]}</div>
+        </div>
+      `).join('');
+      document.querySelectorAll('.part-card').forEach(card => {
+        card.addEventListener('click', () => showDetailView(card.dataset.category));
+      });
+    }
+
+    function showDetailView(category) {
+      currentCategory = category;
+      const phrases = PHRASE_DATA[category];
+      detailTitle.innerText = categoryNames[category][currentLang];
+      phrasesContainer.innerHTML = phrases.map((phrase, idx) => {
+        const translation = getTranslation(phrase);
+        return `
+          <div class="word-card" data-phrase-idx="${idx}">
+            <div class="phrase-header">
+              <div class="japanese-area">${phrase.japanese}</div>
+              <div class="reading">${phrase.reading}</div>
+            </div>
+            <div class="translation">📖 ${translation}</div>
+            <div class="audio-buttons">
+              <button class="audio-btn phrase-audio" data-reading="${phrase.reading}">🔊 関西弁</button>
+              <button class="audio-btn trans-audio" data-translation="${translation.replace(/['"]/g, '&quot;')}" data-lang="${currentLang}">🎧 訳文</button>
+            </div>
+            <div class="illustration-placeholder" id="img_${category}_${idx}">
+              🖼️ イラスト追加予定 (後から画像可)
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.phrase-audio').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const reading = btn.dataset.reading;
+          if (reading) speakSequence([reading], ['ja-JP']);
+        });
+      });
+      document.querySelectorAll('.trans-audio').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          let transText = btn.dataset.translation;
+          let lang = btn.dataset.lang;
+          let langCode = 'en-US';
+          if (lang === 'it') langCode = 'it-IT';
+          else if (lang === 'ru') langCode = 'ru-RU';
+          else if (lang === 'zh') langCode = 'zh-CN';
+          else langCode = 'en-US';
+          if (transText) speakSequence([transText], [langCode]);
+        });
+      });
+
+      mainViewDiv.classList.add("hidden");
+      detailViewDiv.classList.remove("hidden");
+      currentView = "detail";
+    }
+
+    function backToMain() {
+      mainViewDiv.classList.remove("hidden");
+      detailViewDiv.classList.add("hidden");
+      currentView = "main";
+      currentCategory = null;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) btn.classList.add('active-lang');
+        else btn.classList.remove('active-lang');
+      });
+      if (currentView === "main") {
+        renderMain();
+      } else if (currentView === "detail" && currentCategory) {
+        showDetailView(currentCategory);
+      }
+    }
+
+    function initTheme() {
+      const isDark = localStorage.getItem('theme') !== 'light';
+      document.body.classList.toggle('dark', isDark);
+      document.body.classList.toggle('light', !isDark);
+      themeToggle.innerText = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+    function toggleTheme() {
+      const isDark = document.body.classList.contains('dark');
+      if (isDark) {
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+        localStorage.setItem('theme', 'light');
+        themeToggle.innerText = '🌙 Dark Mode';
+      } else {
+        document.body.classList.remove('light');
+        document.body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.innerText = '☀️ Light Mode';
+      }
+    }
+
+    document.getElementById("langGroup").addEventListener('click', (e) => {
+      const langBtn = e.target.closest('.lang-btn');
+      if (langBtn && langBtn.dataset.lang) setLanguage(langBtn.dataset.lang);
+    });
+    backBtn.addEventListener('click', backToMain);
+    themeToggle.addEventListener('click', toggleTheme);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(reg => console.log('SW registered:', reg)).catch(err => console.log('SW failed:', err));
+    }
+
+    initTheme();
+    setLanguage('en');
+    renderMain();
+  </script>
+</body>
+</html>
