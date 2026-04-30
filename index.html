@@ -283,7 +283,7 @@
 
   <script>
     // --------------------------------------------------------------
-    // 関西弁フレーズデータ (50個, 4カテゴリ)
+    // 関西弁フレーズデータ (54個, 4カテゴリ + 追加4フレーズ)
     // --------------------------------------------------------------
     const PHRASE_DATA = {
       basic: [
@@ -298,7 +298,10 @@
         { japanese: "わからへん", reading: "わからへん", translations: { en: "I don't understand", it: "Non capisco", ru: "Я не понимаю", zh: "我不明白" } },
         { japanese: "もういちど言うてや", reading: "もういちどいうてや", translations: { en: "Please say it again", it: "Per favore, ripeti", ru: "Повторите, пожалуйста", zh: "请再说一遍" } },
         { japanese: "ゆっくり話してや", reading: "ゆっくりはなしてや", translations: { en: "Please speak slowly", it: "Parli lentamente, per favore", ru: "Говорите медленно, пожалуйста", zh: "请说慢一点" } },
-        { japanese: "なんどきや？", reading: "なんどきや？", translations: { en: "What time is it?", it: "Che ore sono?", ru: "Который час?", zh: "几点了？" } }
+        { japanese: "なんどきや？", reading: "なんどきや？", translations: { en: "What time is it?", it: "Che ore sono?", ru: "Который час?", zh: "几点了？" } },
+        // 追加: ええで, あかん
+        { japanese: "ええで", reading: "ええで", translations: { en: "Okay / It's fine", it: "Va bene", ru: "Хорошо", zh: "好的" } },
+        { japanese: "あかん", reading: "あかん", translations: { en: "No good / Not allowed", it: "Non va bene", ru: "Нельзя", zh: "不行" } }
       ],
       shopping: [
         { japanese: "いくらや？", reading: "いくらや？", translations: { en: "How much is it?", it: "Quanto costa?", ru: "Сколько это стоит?", zh: "多少钱？" } },
@@ -334,14 +337,17 @@
         { japanese: "悲しいわ", reading: "かなしいわ", translations: { en: "I'm sad", it: "Sono triste", ru: "Мне грустно", zh: "我很伤心" } },
         { japanese: "楽しいわ", reading: "たのしいわ", translations: { en: "It's fun", it: "È divertente", ru: "Это весело", zh: "很有趣" } },
         { japanese: "怖いわ", reading: "こわいわ", translations: { en: "I'm scared", it: "Ho paura", ru: "Мне страшно", zh: "我很害怕" } },
-        { japanese: "しんどいわ", reading: "しんどいわ", translations: { en: "I'm tired", it: "Sono stanco", ru: "Я устал", zh: "我累了" } },
+        { japanese: "しんどいわ", reading: "しんどいわ", translations: { en: "I'm tired / It's tough", it: "Sono stanco / È faticoso", ru: "Я устал / Тяжело", zh: "累了 / 辛苦" } },
         { japanese: "おなかすいた", reading: "おなかすいた", translations: { en: "I'm hungry", it: "Ho fame", ru: "Я голоден", zh: "我饿了" } },
         { japanese: "のどかわいた", reading: "のどかわいた", translations: { en: "I'm thirsty", it: "Ho sete", ru: "Я хочу пить", zh: "我渴了" } },
         { japanese: "すごいやん", reading: "すごいやん", translations: { en: "Amazing", it: "Fantastico", ru: "Потрясающе", zh: "太棒了" } },
         { japanese: "たいへんや", reading: "たいへんや", translations: { en: "Tough / Oh no", it: "Che guaio", ru: "Ой-ой", zh: "糟糕" } },
         { japanese: "ちょうどええわ", reading: "ちょうどええわ", translations: { en: "It's just right", it: "È perfetto", ru: "Как раз", zh: "刚好" } },
         { japanese: "むずかしいわ", reading: "むずかしいわ", translations: { en: "It's difficult", it: "È difficile", ru: "Это сложно", zh: "很难" } },
-        { japanese: "おもろいわ", reading: "おもろいわ", translations: { en: "It's interesting", it: "È interessante", ru: "Это интересно", zh: "很有趣" } }
+        { japanese: "おもろいわ", reading: "おもろいわ", translations: { en: "It's interesting", it: "È interessante", ru: "Это интересно", zh: "很有趣" } },
+        // 追加: めちゃ, しんどい（単体）
+        { japanese: "めちゃ", reading: "めちゃ", translations: { en: "Very / Super", it: "Molto", ru: "Очень", zh: "非常" } },
+        { japanese: "しんどい", reading: "しんどい", translations: { en: "Tough / Exhausting", it: "Faticoso", ru: "Тяжело", zh: "辛苦" } }
       ]
     };
 
@@ -493,9 +499,7 @@
 
     function setLanguage(lang) {
       currentLang = lang;
-      // タイトルを更新
       appTitle.innerText = appTitles[lang];
-      // 言語ボタンのアクティブ表示
       document.querySelectorAll('.lang-btn').forEach(btn => {
         if (btn.dataset.lang === lang) btn.classList.add('active-lang');
         else btn.classList.remove('active-lang');
